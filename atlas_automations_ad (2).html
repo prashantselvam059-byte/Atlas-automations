@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas Automations</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #07080D;
+    --deep: #0D0F1A;
+    --panel: #111420;
+    --panel2: #161928;
+    --gold: #C8A84B;
+    --gold2: #E2C16A;
+    --gold-dim: rgba(200,168,75,0.12);
+    --gold-border: rgba(200,168,75,0.3);
+    --white: #F4F2EC;
+    --muted: #8A8D9E;
+  }
+
+  body {
+    background: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--white);
+    display: flex;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .card {
+    width: 420px;
+    background: var(--deep);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,168,75,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,168,75,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb-1 { width: 300px; height: 300px; background: rgba(200,168,75,0.10); top: -80px; right: -80px; }
+  .orb-2 { width: 200px; height: 200px; background: rgba(80,100,255,0.07); bottom: 100px; left: -60px; }
+
+  .layer { position: relative; z-index: 1; }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 28px 14px;
+  }
+
+  .logo-mark { display: flex; align-items: center; gap: 10px; }
+
+  .logo-text {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .logo-sub {
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  .badge-free {
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 20px;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-border), transparent);
+    margin: 0 28px;
+  }
+
+  .hero {
+    padding: 26px 28px 18px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+  }
+
+  .hero-headline em { font-style: italic; color: var(--gold); }
+
+  .hero-sub {
+    font-size: 13.5px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 12px;
+    padding: 0 6px;
+  }
+
+  .pain-section { padding: 8px 28px 18px; }
+
+  .pain-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .pain-grid { display: flex; flex-direction: column; gap: 8px; }
+
+  .pain-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-left: 2px solid var(--gold);
+    border-radius: 10px;
+    padding: 11px 14px;
+  }
+
+  .pain-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    border-radius: 7px;
+  }
+
+  .pain-icon svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pain-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .offer-wrap { padding: 4px 20px 20px; }
+
+  .offer-box {
+    background: linear-gradient(140deg, #1A1600 0%, #0F1020 100%);
+    border: 1px solid var(--gold);
+    border-radius: 16px;
+    padding: 20px 20px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .offer-box::after {
+    content: '';
+    position: absolute;
+    top: -1px; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .offer-flag {
+    position: absolute;
+    top: 14px; right: -1px;
+    background: var(--gold);
+    color: #000;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px 4px 12px;
+    border-radius: 4px 0 0 4px;
+  }
+
+  .offer-eyebrow {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold2);
+    margin-bottom: 8px;
+  }
+
+  .offer-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .offer-body {
+    font-size: 12.5px;
+    font-weight: 300;
+    color: #AAAABC;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .offer-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .offer-bullets li {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .check {
+    width: 15px; height: 15px;
+    flex-shrink: 0;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .check svg {
+    width: 8px; height: 8px;
+    stroke: var(--gold);
+    stroke-width: 2.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px 20px;
+    background: var(--gold);
+    color: #000;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border-radius: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .cta-btn:hover { background: var(--gold2); transform: translateY(-1px); }
+
+  .cta-btn svg {
+    width: 17px; height: 17px;
+    stroke: #000;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  .footer {
+    background: var(--panel);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 14px 28px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-contact { display: flex; flex-direction: column; gap: 5px; }
+
+  .footer-contact a {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .footer-contact a svg {
+    width: 11px; height: 11px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  .footer-aa {
+    width: 38px; height: 38px;
+    border: 1px solid var(--gold-border);
+    border-radius: 10px;
+    background: var(--gold-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: -1px;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="topbar layer">
+    <div class="logo-mark">
+      <svg width="36" height="36" viewBox="0 0 38 38" fill="none">
+        <polygon points="19,2 35,11 35,27 19,36 3,27 3,11" fill="rgba(200,168,75,0.1)" stroke="#C8A84B" stroke-width="1.2"/>
+        <text x="19" y="24" text-anchor="middle" font-family="Playfair Display, serif" font-size="14" font-weight="700" fill="#C8A84B">AA</text>
+      </svg>
+      <div>
+        <div class="logo-text">Atlas Automations</div>
+        <div class="logo-sub">Business Optimization</div>
+      </div>
+    </div>
+    <div class="badge-free">Free Audit</div>
+  </div>
+
+  <div class="divider layer"></div>
+
+  <div class="hero layer">
+    <div class="eyebrow">Business Diagnostic · No Obligation</div>
+    <div class="hero-headline">
+      Your Business<br>Is <em>Leaking.</em><br>We'll Find Where.
+    </div>
+    <p class="hero-sub">
+      Most businesses silently lose money, time &amp; energy to problems they can't see.
+      We find them — and give you the roadmap to fix them.
+    </p>
+  </div>
+
+  <div class="pain-section layer">
+    <div class="pain-label">Does This Sound Familiar?</div>
+    <div class="pain-grid">
+
+      <div class="pain-item">
+        <div class="pain-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </div>
+        <div class="pain-title">You work hard but growth still feels stuck</div>
+      </div>
+
+      <div class="pain-item">
+        <div class="pain-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <div class="pain-title">Money leaves faster than it arrives</div>
+      </div>
+
+      <div class="pain-item">
+        <div class="pain-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="pain-title">Always firefighting — never really building</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="offer-wrap layer">
+    <div class="offer-box">
+      <div class="offer-flag">Complimentary</div>
+
+      <div class="offer-eyebrow">Your Free Session</div>
+      <div class="offer-headline">30-Minute Business<br>Leak Audit</div>
+      <p class="offer-body">
+        One focused call. We'll identify where your business is losing money, time or energy — no fluff, no obligation, just clear answers.
+      </p>
+
+      <ul class="offer-bullets">
+        <li>
+          <div class="check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          Spot your biggest hidden operational leaks
+        </li>
+        <li>
+          <div class="check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          Understand what's actually costing you the most
+        </li>
+        <li>
+          <div class="check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          Leave with clarity and direction — not a sales pitch
+        </li>
+      </ul>
+
+      <a class="cta-btn" id="ctaBtn" href="#" onclick="handleCTA(event)">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+        Book My Free Audit — Send an Email
+      </a>
+
+      <script>
+        function handleCTA(e) {
+          e.preventDefault();
+          var body = "Hi Atlas Automations Team,\n\nI came across your ad and I\u2019m interested in booking a free 30-minute Business Leak Audit.\n\nHere\u2019s a bit about my business:\n\nBusiness Name: \nIndustry / Nature of Business: \nMy Biggest Challenge Right Now: \nPreferred Time for a Call: \n\nLooking forward to connecting with you.\n\nBest regards,\n[Your Name]";
+          var subject = "Requesting a Free Business Leak Audit Call";
+          var email = "atlasautomation.ads@gmail.com";
+          var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+          if (isMobile) {
+            window.location.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+          } else {
+            window.open("https://mail.google.com/mail/?view=cm&to=" + email + "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body), "_blank");
+          }
+        }
+      </script>
+
+    </div>
+  </div>
+
+  <div class="footer layer">
+    <div class="footer-contact">
+      <a href="mailto:atlasautomation.ads@gmail.com">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+        atlasautomation.ads@gmail.com
+      </a>
+
+    </div>
+    <div class="footer-aa">AA</div>
+  </div>
+
+</div>
+</body>
+</html>
